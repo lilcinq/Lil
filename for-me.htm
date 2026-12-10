@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>CINQ // ARE YOU REAL?</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body { background:#050505; color:#fff; font-family:Arial, sans-serif; margin:0; }
+.lock, .quizBox, .warnBox { min-height:100vh; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; padding:20px; background:black; }
+h1 { font-size:60px; letter-spacing:8px; color:#00ff88; margin:5px 0; }
+input { background:#111; border:2px solid #00ff88; color:#00ff88; padding:16px; width:260px; font-size:20px; text-align:center; border-radius:12px; outline:none; }
+button { background:#00ff88; color:black; border:none; padding:14px 28px; border-radius:30px; font-weight:bold; font-size:16px; cursor:pointer; margin-top:14px; }
+.header { background:#00ff88; color:black; padding:50px 20px; text-align:center; }
+.header h1 { font-size:48px; color:black; letter-spacing:2px; }
+.section { max-width:700px; margin:0 auto; padding:30px 20px; }
+.card { background:#111; border:1px solid #222; border-radius:16px; padding:22px; margin:18px 0; }
+.card h2 { color:#00ff88; margin-top:0; }
+.tag { display:inline-block; background:#222; padding:6px 12px; border-radius:20px; margin:4px; font-size:14px; }
+.center { text-align:center; }
+#quizScreen, #mainContent, #warnScreen, #puzzleScreen { display:none; }
+.warnBox { background:#1a0000; }
+.warnBox h1 { color:#ff3333; font-size:44px; letter-spacing:2px; }
+.redBtn { background:#ff3333; color:white; }
+video { width:100%; max-width:500px; border:2px solid #ff3333; border-radius:12px; background:black; }
+</style>
+</head>
+<body>
+
+<div id="lockScreen" class="lock">
+  <p>⚠ SECURE FILE // MOMBASA</p>
+  <h1>CINQ</h1>
+  <p>You want to know more about Cinq?</p>
+  <p id="backWarning" style="color:#ff3333; display:none; font-weight:bold;">⚠ WARNING: LAST ATTEMPT FAILED. YOU WERE SENT BACK.<br>ARE YOU SURE YOU KNOW HIM?</p>
+  <p style="color:#888;">Enter passcode</p>
+  <input id="codeInput" type="text" placeholder="passcode" autocomplete="off">
+  <br><button onclick="checkCode()">UNLOCK →</button>
+  <p id="error" style="color:#ff4444; display:none;">ACCESS DENIED. 🚨 ALARM TRIGGERED.</p>
+  <p style="color:#555; font-size:12px; margin-top:20px;">If you don't know it, you weren't meant to know me yet.</p>
+</div>
+
+<div id="quizScreen" class="quizBox">
+  <p>🔓 PASSCODE ACCEPTED</p>
+  <h2 style="font-size:28px;">But do you REALLY know me?</h2>
+  <p style="color:#ff3333; font-weight:bold;">⚠ ONE WRONG = GAME OVER. NO NEXT QUESTION.</p>
+  <p style="color:#888;">Question <span id="qNum">1</span>/5 | Type ONE WORD only</p>
+  <div id="questionArea" style="width:100%; max-width:500px;"></div>
+</div>
+
+<div id="puzzleScreen" class="quizBox">
+  <p>🧩 VAULT LOCKED - NIGHTMARE MODE</p>
+  <h2>THE THINKING VAULT</h2>
+  <p style="color:#ff3333; font-weight:bold;">⚠ ONE TRY ONLY. THINK 10 TIMES.</p>
+  <div style="background:#111; border:1px solid #333; border-radius:16px; padding:20px; max-width:470px; text-align:left; line-height:1.7;">
+    <p><b>The vault code is 6 digits.</b></p>
+    <p><b>1.</b> 1st digit = number of letters in CINQ.</p>
+    <p><b>2.</b> 2nd digit = number of letters in MOMBASA.</p>
+    <p><b>3.</b> 3rd digit = 1st + 2nd. If it's 2 digits, take only the LAST digit.</p>
+    <p><b>4.</b> 4th digit = 2nd - 1st.</p>
+    <p><b>5.</b> 5th digit = 3rd + 4th + 1st. If it's 2 digits, take only the LAST digit.</p>
+    <p><b>6.</b> 6th digit = 5th - 4th + 2.</p>
+    <p style="color:#888; font-size:13px;">Get a pen. Get paper. Think 10 times. Type it once.</p>
+  </div>
+  <input id="vaultInput" type="text" placeholder="6 DIGITS" autocomplete="off" maxlength="6" style="margin-top:15px;">
+  <br><button onclick="checkVault()">UNLOCK VAULT →</button>
+</div>
+
+<div id="warnScreen" class="warnBox">
+  <video id="mafiaVideo" autoplay muted playsinline loop controls><source src="warning.mp4" type="video/mp4"></video>
+  <h1>⚠ WARNING ⚠</h1>
+  <h2 style="font-size:26px;">INTRUDER DETECTED</h2>
+  <p style="max-width:450px; line-height:1.6; color:#ddd;">You failed.<br><br>Close this page. Forget you ever saw it. Pretend Lilcinq doesn't exist.<br><br>Because if you come back here again, and you still don't know him... we won't ask questions next time.</p>
+  <p style="color:#888; font-size:13px;">Redirecting you back in 8 seconds...</p>
+  <button class="redBtn" onclick="goBackNow()">GO BACK NOW →</button>
+</div>
+
+<div id="mainContent">
+  <div class="header"><p>YOU ACTUALLY KNOW ME. WELCOME INSIDER.</p><h1>KNOW MORE ABOUT CINQ</h1><p>aka LILCINQ — Analyst in training. Future secret agent.</p><p>Mombasa, Kenya 🇰🇪</p></div>
+  <div class="section">
+    <div class="card"><h2>👋 WHO IS CINQ?</h2><p style="font-size:20px; line-height:1.5;">I'm Cinq. <b style="color:#00ff88;">Cinq means 5 in French.</b><br><br>I'm not loud. I watch. I notice. I remember.<br>The person in the corner who sees everything? That's me.</p><p>I'm not trying to be famous. I'm trying to be <b>understood</b>.</p></div>
+    <div class="card"><h2>🧠 WHAT I'M ABOUT</h2><span class="tag">🔍 Analyst Mind</span> <span class="tag">💻 Tech & Websites</span> <span class="tag">📱 Apps</span> <span class="tag">🕵️ Secret Agent Dream</span> <span class="tag">🎵 Music = Therapy</span> <span class="tag">📍 Mombasa</span><p style="margin-top:14px;">I love puzzles, patterns, and figuring people out. If something doesn't make sense, I won't stop until it does.</p></div>
+    <div class="card"><h2>📖 MY STORY</h2><p><b>1. The Observer:</b> I always felt like I saw things others missed.</p><p><b>2. The Bent Phase:</b> Life bent me a little. Not broken, just bent.</p><p><b>3. The Builder:</b> Instead of dreaming, I started building. Websites. Apps. Ideas.</p><p><b>4. The Mission:</b> One day, I want to be an analyst. The brain behind the operation.</p></div>
+    <div class="card"><h2>❓ 5 THINGS YOU DIDN'T KNOW</h2><p><b>1.</b> I overthink everything — but that's my superpower.</p><p><b>2.</b> I love songs that say what I can't say out loud.</p><p><b>3.</b> I want to publish an app on App Store + Google Play.</p><p><b>4.</b> My favourite place to think is by the ocean in Mombasa.</p><p><b>5.</b> If you made it this far, you're already one of the real ones.</p></div>
+    <div class="card"><h2>🔮 MY FUTURE</h2><p>✔ Publish an app on App Store + Google Play</p><p>✔ Become an Intelligence Analyst / Secret Agent</p><p>✔ Build something big from Mombasa that nobody expects</p><p>✔ A future nobody saw coming</p></div>
+    <div class="card center"><h2>STILL CURIOUS?</h2><p>Good. That's how it's supposed to feel.</p><p><b>Instagram / TikTok: @lilcinq</b></p><button onclick="alert('Message sent to CINQ. He will find you.')">SEND A SECRET MESSAGE →</button><p style="color:#777; font-size:13px; margin-top:14px;">© 2026 CINQ // LILCINQ - Not broken, just bent.</p></div>
+  </div>
+</div>
+
+<script>
+let qIndex = 0;
+const questions = [
+  { q: "1. If you take away the noise, the crowd, and the fame, and you leave only the boy in the corner who sees the pattern before anyone else speaks — what is he? (ONE WORD)", answer: "observer" },
+  { q: "2. He is not shattered, he is not destroyed, he is not finished. Life pressed him, life pushed him, but he did not snap. What is he? (ONE WORD)", answer: "bent" },
+  { q: "3. He does not want to be the soldier in front, he does not want to be the star on stage. He wants to be the mind in the dark room that knows everything first. What does he want to be? (ONE WORD)", answer: "analyst" },
+  { q: "4. It is not Nairobi, it is not London. It is where the ocean thinks with him, where his story started. Where is it? (ONE WORD)", answer: "mombasa" },
+  { q: "5. It is French, it is not 4, it is not 6, it is the number that became his name, his code, his identity. What is it? (ONE WORD)", answer: "five" }
+];
+function playAlarm(){
+  try{
+    let ctx = new (window.AudioContext || window.webkitAudioContext)();
+    for(let i=0; i<3; i++){
+      let osc = ctx.createOscillator(); let gain = ctx.createGain();
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.type = 'square'; osc.frequency.value = 880;
+      let start = ctx.currentTime + (i * 0.35);
+      gain.gain.setValueAtTime(0.0001, start);
+      gain.gain.exponentialRampToValueAtTime(0.5, start + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.3);
+      osc.start(start); osc.stop(start + 0.32);
+    }
+  }catch(e){}
+}
+function checkCode(){
+  var code = document.getElementById('codeInput').value;
+  if(code === 'timi'){
+    document.getElementById('lockScreen').style.display='none';
+    document.getElementById('quizScreen').style.display='flex';
+    document.getElementById('error').style.display='none';
+    showQuestion();
+  } else {
+    playAlarm();
+    document.getElementById('error').style.display='block';
+    document.getElementById('codeInput').value='';
+  }
+}
+function showQuestion(){
+  if(qIndex >= questions.length){
+    document.getElementById('quizScreen').style.display='none';
+    document.getElementById('puzzleScreen').style.display='flex';
+    return;
+  }
+  document.getElementById('qNum').innerText = qIndex + 1;
+  let q = questions[qIndex];
+  document.getElementById('questionArea').innerHTML = `<h3 style="line-height:1.5;">${q.q}</h3><input id="quizInput" type="text" placeholder="ONE WORD" autocomplete="off"><br><button onclick="checkAnswer()">SUBMIT →</button>`;
+}
+function checkAnswer(){
+  let userAns = document.getElementById('quizInput').value.toLowerCase().trim();
+  let correctAns = questions[qIndex].answer;
+  if(userAns === correctAns){ qIndex++; showQuestion(); }
+  else {
+    playAlarm();
+    alert("🕵️ AGENT X: \n\nHold on. Hold on. Hold on.\n\nYou really thought you could just walk in here and pretend you know Cinq?\n\nNah. You are FAKE. 100% fake.\n\nTimi would have known that in 2 seconds. You didn't even get past Question " + (qIndex+1) + ".\n\nYou don't know his story. You don't know his pain. You don't know his mission.\n\nSo do us all a favour - CLOSE this page and go back to minding your own business.\n\nThis file is NOT for you. - AGENT X");
+    document.getElementById('quizScreen').style.display='none';
+    document.getElementById('warnScreen').style.display='flex';
+    var vid = document.getElementById('mafiaVideo'); if(vid){ vid.play(); }
+    setTimeout(goBackNow, 8000);
+  }
+}
+function checkVault(){
+  let code = document.getElementById('vaultInput').value.trim();
+  if(code === '471387'){
+    document.getElementById('puzzleScreen').style.display='none';
+    document.getElementById('mainContent').style.display='block';
+    window.scrollTo(0,0);
+  } else {
+    playAlarm();
+    alert("🕵️ AGENT X: \n\nYou rushed it. I can tell.\n\nYou didn't take paper. You didn't think 10 times. You just guessed.\n\nTimi would sit, think, do the maths, and get 471387.\n\nYou got it wrong and the whole vault locked you out. That's how you know you are FAKE.\n\nGo back. Think harder. Or don't come back at all.");
+    document.getElementById('puzzleScreen').style.display='none';
+    document.getElementById('warnScreen').style.display='flex';
+    var vid = document.getElementById('mafiaVideo'); if(vid){ vid.play(); }
+    setTimeout(goBackNow, 8000);
+  }
+}
+function goBackNow(){
+  var vid = document.getElementById('mafiaVideo'); if(vid){ vid.pause(); }
+  document.getElementById('warnScreen').style.display='none';
+  document.getElementById('puzzleScreen').style.display='none';
+  document.getElementById('lockScreen').style.display='flex';
+  document.getElementById('backWarning').style.display='block';
+  document.getElementById('error').style.display='none';
+  qIndex = 0;
+  document.getElementById('codeInput').value='';
+}
+document.getElementById('codeInput').addEventListener('keypress', function(e){ if(e.key==='Enter'){ checkCode(); } });
+</script>
+</body>
+</html>
